@@ -13,8 +13,10 @@ import {
   Waves,
   Shield,
   MessageCircle,
+  ChevronLeft, // ADDED: Icon for the toggle button
 } from "lucide-react";
 
+// For better organization, you could move this array to a separate file.
 const navigationItems = [
   {
     id: "map",
@@ -40,12 +42,12 @@ const navigationItems = [
     icon: BarChart3,
     requiredRole: "analyst",
   },
-  {
-    id: "ai-assistant",
-    label: "AI Assistant",
-    icon: MessageCircle,
-    requiredRole: "analyst",
-  },
+  // {
+  //   id: "ai-assistant",
+  //   label: "AI Assistant",
+  //   icon: MessageCircle,
+  //   requiredRole: "analyst",
+  // },
   {
     id: "health",
     label: "System Health",
@@ -67,34 +69,43 @@ interface SidebarProps {
 
 export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
   const { hasPermission } = useAuth();
-  const [isCollapsed, setIsCollapsed] = useState(true);
+  // CHANGED: Default state is now false (expanded) for better initial view.
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
+    // REMOVED: onMouseEnter and onMouseLeave events are no longer needed.
     <div
       className={cn(
-        "bg-slate-900 text-white flex flex-col transition-all duration-300 ease-in-out",
-        isCollapsed ? "w-16" : "w-64"
+        "relative bg-slate-900 text-white flex flex-col transition-all duration-300 ease-in-out",
+        isCollapsed ? "w-20" : "w-64" // Adjusted width for better spacing
       )}
-      onMouseEnter={() => setIsCollapsed(false)}
-      onMouseLeave={() => setIsCollapsed(true)}
     >
-      <div className="p-6 border-b border-slate-700">
-        <div
+      {/* ADDED: Manual toggle button for accessibility and user control */}
+      <button
+        onClick={() => setIsCollapsed(!isCollapsed)}
+        className="absolute -right-3 top-8 z-10 p-1 bg-slate-800 hover:bg-slate-700 rounded-full text-white"
+        aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+      >
+        <ChevronLeft
           className={cn(
-            "flex items-center transition-all duration-300",
-            isCollapsed ? "justify-center" : "space-x-3"
+            "w-4 h-4 transition-transform duration-300",
+            isCollapsed && "rotate-180"
           )}
+        />
+      </button>
+
+      {/* This header is now uncommented and active */}
+      <div className="p-4 border-b border-slate-700 flex items-center h-20">
+        <div
+          className={cn("p-2 bg-blue-600 rounded-lg", isCollapsed && "mx-auto")}
         >
-          <div className="p-2 bg-blue-600 rounded-lg">
-            <Waves className="w-6 h-6" />
-          </div>
-          {!isCollapsed && (
-            <div>
-              <h1 className="text-lg font-bold">INCOIS</h1>
-              <p className="text-xs text-slate-400">Marine Hazard System</p>
-            </div>
-          )}
+          <Waves className="w-6 h-6" />
         </div>
+        {!isCollapsed && (
+          <div className="ml-3">
+            <h1 className="text-lg font-bold whitespace-nowrap">Sagar Setu</h1>
+          </div>
+        )}
       </div>
 
       <nav className="flex-1 p-4 space-y-2">
@@ -106,16 +117,15 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
               key={item.id}
               onClick={() => setActiveTab(item.id)}
               className={cn(
-                "w-full flex items-center py-2 rounded-lg text-left transition-colors group relative", // Removed px-3 from here
-                isCollapsed ? "justify-center" : "px-3 space-x-3", // Added px-3 here conditionally
+                "w-full flex items-center py-2.5 rounded-lg text-left transition-colors group relative",
+                isCollapsed ? "justify-center" : "px-3 space-x-3",
                 activeTab === item.id
                   ? "bg-blue-600 text-white"
                   : "text-slate-300 hover:bg-slate-800 hover:text-white"
               )}
               title={isCollapsed ? item.label : undefined}
             >
-              <item.icon className="w-5 h-5 flex-shrink-0" />{" "}
-              {/* Added flex-shrink-0 for extra safety */}
+              <item.icon className="w-5 h-5 flex-shrink-0" />
               {!isCollapsed && (
                 <span className="text-sm font-medium">{item.label}</span>
               )}
@@ -132,11 +142,11 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
       <div className="p-4 border-t border-slate-700">
         <div
           className={cn(
-            "flex items-center text-xs text-slate-400 transition-all duration-300",
+            "flex items-center text-xs text-slate-400",
             isCollapsed ? "justify-center" : "space-x-2"
           )}
         >
-          <Shield className="w-4 h-4 text-green-500" />
+          <Shield className="w-4 h-4 text-green-500 flex-shrink-0" />
           {!isCollapsed && <span>System Active</span>}
         </div>
       </div>

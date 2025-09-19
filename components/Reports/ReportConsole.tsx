@@ -1,13 +1,26 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { CheckCircle, XCircle, AlertTriangle, Eye, MapPin, Clock } from 'lucide-react';
-import { ReportDetails } from './ReportDetails';
+import { useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  CheckCircle,
+  XCircle,
+  AlertTriangle,
+  Eye,
+  MapPin,
+  Clock,
+} from "lucide-react";
+import { ReportDetails } from "./ReportDetails";
 
 interface Report {
   id: string;
@@ -16,8 +29,8 @@ interface Report {
   reporter: string;
   trustScore: number;
   timestamp: string;
-  status: 'pending' | 'verified' | 'rejected';
-  severity: 'low' | 'medium' | 'high';
+  status: "pending" | "verified" | "rejected";
+  severity: "low" | "medium" | "high";
   description: string;
   hasPhoto: boolean;
   coordinates: [number, number];
@@ -25,85 +38,102 @@ interface Report {
 
 const mockReports: Report[] = [
   {
-    id: 'R001',
-    type: 'Oil Spill',
-    location: 'Marina Beach, Chennai',
-    reporter: 'Fisherman Kumar',
+    id: "R001",
+    type: "Oil Spill",
+    location: "Marina Beach, Chennai",
+    reporter: "Fisherman Kumar",
     trustScore: 85,
-    timestamp: '2 hours ago',
-    status: 'pending',
-    severity: 'high',
-    description: 'Large oil slick observed near the shore, affecting marine life',
+    timestamp: "2 hours ago",
+    status: "pending",
+    severity: "high",
+    description:
+      "Large oil slick observed near the shore, affecting marine life",
     hasPhoto: true,
-    coordinates: [13.0827, 80.2707]
+    coordinates: [13.0827, 80.2707],
   },
   {
-    id: 'R002',
-    type: 'High Waves',
-    location: 'Calangute Beach, Goa',
-    reporter: 'Tourist Priya',
+    id: "R002",
+    type: "High Waves",
+    location: "Calangute Beach, Goa",
+    reporter: "Tourist Priya",
     trustScore: 72,
-    timestamp: '1 hour ago',
-    status: 'verified',
-    severity: 'medium',
-    description: 'Waves reaching 4-5 meters, dangerous for swimming',
+    timestamp: "1 hour ago",
+    status: "verified",
+    severity: "medium",
+    description: "Waves reaching 4-5 meters, dangerous for swimming",
     hasPhoto: true,
-    coordinates: [15.5474, 73.7529]
+    coordinates: [15.5474, 73.7529],
   },
   {
-    id: 'R003',
-    type: 'Coastal Erosion',
-    location: 'Kovalam, Kerala',
-    reporter: 'Local Resident',
+    id: "R003",
+    type: "Coastal Erosion",
+    location: "Kovalam, Kerala",
+    reporter: "Local Resident",
     trustScore: 91,
-    timestamp: '30 minutes ago',
-    status: 'pending',
-    severity: 'high',
-    description: 'Significant erosion observed, houses at risk',
+    timestamp: "30 minutes ago",
+    status: "pending",
+    severity: "high",
+    description: "Significant erosion observed, houses at risk",
     hasPhoto: false,
-    coordinates: [8.4004, 76.9790]
-  }
+    coordinates: [8.4004, 76.979],
+  },
 ];
 
 export function ReportConsole() {
   const [reports, setReports] = useState(mockReports);
   const [selectedReport, setSelectedReport] = useState<Report | null>(null);
   const [filters, setFilters] = useState({
-    status: 'all',
-    type: 'all',
-    severity: 'all'
+    status: "all",
+    type: "all",
+    severity: "all",
   });
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredReports = reports.filter(report => {
-    const matchesSearch = report.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         report.type.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = filters.status === 'all' || report.status === filters.status;
-    const matchesType = filters.type === 'all' || report.type.toLowerCase().includes(filters.type.toLowerCase());
-    const matchesSeverity = filters.severity === 'all' || report.severity === filters.severity;
-    
+  const filteredReports = reports.filter((report) => {
+    const matchesSearch =
+      report.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      report.type.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus =
+      filters.status === "all" || report.status === filters.status;
+    const matchesType =
+      filters.type === "all" ||
+      report.type.toLowerCase().includes(filters.type.toLowerCase());
+    const matchesSeverity =
+      filters.severity === "all" || report.severity === filters.severity;
+
     return matchesSearch && matchesStatus && matchesType && matchesSeverity;
   });
 
-  const updateReportStatus = (reportId: string, status: 'verified' | 'rejected') => {
-    setReports(prev => prev.map(report => 
-      report.id === reportId ? { ...report, status } : report
-    ));
+  const updateReportStatus = (
+    reportId: string,
+    status: "verified" | "rejected"
+  ) => {
+    setReports((prev) =>
+      prev.map((report) =>
+        report.id === reportId ? { ...report, status } : report
+      )
+    );
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'verified': return 'text-green-600 bg-green-50';
-      case 'rejected': return 'text-red-600 bg-red-50';
-      default: return 'text-yellow-600 bg-yellow-50';
+      case "verified":
+        return "text-green-600 bg-green-50";
+      case "rejected":
+        return "text-red-600 bg-red-50";
+      default:
+        return "text-yellow-600 bg-yellow-50";
     }
   };
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'high': return 'text-red-600 bg-red-50';
-      case 'medium': return 'text-yellow-600 bg-yellow-50';
-      default: return 'text-green-600 bg-green-50';
+      case "high":
+        return "text-red-600 bg-red-50";
+      case "medium":
+        return "text-yellow-600 bg-yellow-50";
+      default:
+        return "text-green-600 bg-green-50";
     }
   };
 
@@ -111,15 +141,20 @@ export function ReportConsole() {
     <div className="p-6 space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">Report Management Console</h2>
-          <p className="text-gray-600">Triage and verify incoming citizen reports</p>
+          <h2 className="text-2xl font-bold text-gray-800">
+            Report Management Console
+          </h2>
+          <p className="text-gray-600">
+            Triage and verify incoming citizen reports
+          </p>
         </div>
         <div className="flex items-center space-x-4">
           <Badge variant="outline" className="px-3 py-1">
             {filteredReports.length} Reports
           </Badge>
           <Badge variant="outline" className="px-3 py-1 text-yellow-600">
-            {filteredReports.filter(r => r.status === 'pending').length} Pending
+            {filteredReports.filter((r) => r.status === "pending").length}{" "}
+            Pending
           </Badge>
         </div>
       </div>
@@ -134,7 +169,12 @@ export function ReportConsole() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <Select value={filters.status} onValueChange={(value) => setFilters(prev => ({ ...prev, status: value }))}>
+          <Select
+            value={filters.status}
+            onValueChange={(value) =>
+              setFilters((prev) => ({ ...prev, status: value }))
+            }
+          >
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
@@ -145,7 +185,12 @@ export function ReportConsole() {
               <SelectItem value="rejected">Rejected</SelectItem>
             </SelectContent>
           </Select>
-          <Select value={filters.type} onValueChange={(value) => setFilters(prev => ({ ...prev, type: value }))}>
+          <Select
+            value={filters.type}
+            onValueChange={(value) =>
+              setFilters((prev) => ({ ...prev, type: value }))
+            }
+          >
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Hazard Type" />
             </SelectTrigger>
@@ -157,7 +202,12 @@ export function ReportConsole() {
               <SelectItem value="cyclone">Cyclone</SelectItem>
             </SelectContent>
           </Select>
-          <Select value={filters.severity} onValueChange={(value) => setFilters(prev => ({ ...prev, severity: value }))}>
+          <Select
+            value={filters.severity}
+            onValueChange={(value) =>
+              setFilters((prev) => ({ ...prev, severity: value }))
+            }
+          >
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Severity" />
             </SelectTrigger>
@@ -175,7 +225,10 @@ export function ReportConsole() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
           {filteredReports.map((report) => (
-            <Card key={report.id} className="p-4 hover:shadow-lg transition-shadow">
+            <Card
+              key={report.id}
+              className="p-4 hover:shadow-lg transition-shadow"
+            >
               <div className="flex justify-between items-start mb-3">
                 <div>
                   <h3 className="font-semibold text-lg">{report.type}</h3>
@@ -200,7 +253,9 @@ export function ReportConsole() {
                 <div className="flex items-center space-x-4 text-sm">
                   <span>Reporter: {report.reporter}</span>
                   <span>Trust: {report.trustScore}%</span>
-                  {report.hasPhoto && <span className="text-blue-600">📷 Photo</span>}
+                  {report.hasPhoto && (
+                    <span className="text-blue-600">📷 Photo</span>
+                  )}
                 </div>
                 <div className="flex items-center space-x-1 text-sm text-gray-500">
                   <Clock className="w-4 h-4" />
@@ -217,13 +272,13 @@ export function ReportConsole() {
                   <Eye className="w-4 h-4 mr-1" />
                   View Details
                 </Button>
-                {report.status === 'pending' && (
+                {report.status === "pending" && (
                   <>
                     <Button
                       variant="outline"
                       size="sm"
                       className="text-green-600 border-green-600 hover:bg-green-50"
-                      onClick={() => updateReportStatus(report.id, 'verified')}
+                      onClick={() => updateReportStatus(report.id, "verified")}
                     >
                       <CheckCircle className="w-4 h-4 mr-1" />
                       Verify
@@ -232,7 +287,7 @@ export function ReportConsole() {
                       variant="outline"
                       size="sm"
                       className="text-red-600 border-red-600 hover:bg-red-50"
-                      onClick={() => updateReportStatus(report.id, 'rejected')}
+                      onClick={() => updateReportStatus(report.id, "rejected")}
                     >
                       <XCircle className="w-4 h-4 mr-1" />
                       Reject
@@ -247,7 +302,10 @@ export function ReportConsole() {
         {/* Report Details Panel */}
         <div className="lg:sticky lg:top-6">
           {selectedReport ? (
-            <ReportDetails report={selectedReport} onClose={() => setSelectedReport(null)} />
+            <ReportDetails
+              report={selectedReport}
+              onClose={() => setSelectedReport(null)}
+            />
           ) : (
             <Card className="p-8 text-center">
               <div className="text-gray-400 mb-4">

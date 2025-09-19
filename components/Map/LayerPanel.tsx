@@ -1,38 +1,61 @@
-'use client';
+"use client";
 
-import { Card } from '@/components/ui/card';
-import { Switch } from '@/components/ui/switch';
-import { Button } from '@/components/ui/button';
+import { Card } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
+import type { Dispatch, SetStateAction } from "react";
 
+// 1. Define a specific type for the active layers object.
+// This ensures that only valid layer IDs can be used.
+export type ActiveLayers = {
+  satellite: boolean;
+  citizenReports: boolean;
+  hotspots: boolean;
+  socialMedia: boolean;
+  incoisWarnings: boolean;
+  sensors: boolean;
+};
+
+// Define the props for the LayerPanel component using the new type
 interface LayerPanelProps {
-  activeLayers: Record<string, boolean>;
-  setActiveLayers: (layers: Record<string, boolean>) => void;
+  activeLayers: ActiveLayers;
+  // 2. Update the setter's type to be specific.
+  // Dispatch<SetStateAction<...>> is the correct type for a state setter function from useState.
+  setActiveLayers: Dispatch<SetStateAction<ActiveLayers>>;
   selectedHazard: string | null;
   setSelectedHazard: (hazard: string | null) => void;
 }
 
 const layers = [
-  { id: 'satellite', name: 'Satellite Imagery', color: 'bg-gray-500' },
-  { id: 'citizenReports', name: 'Citizen Reports', color: 'bg-red-500' },
-  { id: 'hotspots', name: 'Dynamic Hotspots', color: 'bg-orange-500' },
-  { id: 'socialMedia', name: 'Social Media Heatmap', color: 'bg-purple-500' },
-  { id: 'incoisWarnings', name: 'INCOIS Warnings', color: 'bg-yellow-500' },
-  { id: 'sensors', name: 'INCOIS Sensors', color: 'bg-blue-500' },
-];
+  { id: "satellite", name: "Satellite Imagery", color: "bg-gray-500" },
+  { id: "citizenReports", name: "Citizen Reports", color: "bg-red-500" },
+  { id: "hotspots", name: "Dynamic Hotspots", color: "bg-orange-500" },
+  { id: "socialMedia", name: "Social Media Heatmap", color: "bg-purple-500" },
+  { id: "incoisWarnings", name: "INCOIS Warnings", color: "bg-yellow-500" },
+  { id: "sensors", name: "INCOIS Sensors", color: "bg-blue-500" },
+] as const; // Using "as const" helps TypeScript infer the exact IDs
 
 const hazardTypes = [
-  { id: 'oil_spill', name: 'Oil Spill', color: 'bg-red-600' },
-  { id: 'high_waves', name: 'High Waves', color: 'bg-blue-600' },
-  { id: 'coastal_erosion', name: 'Coastal Erosion', color: 'bg-orange-600' },
-  { id: 'cyclone', name: 'Cyclone', color: 'bg-purple-600' },
+  { id: "oil_spill", name: "Oil Spill", color: "bg-red-600" },
+  { id: "high_waves", name: "High Waves", color: "bg-blue-600" },
+  { id: "coastal_erosion", name: "Coastal Erosion", color: "bg-orange-600" },
+  { id: "cyclone", name: "Cyclone", color: "bg-purple-600" },
 ];
 
-export function LayerPanel({ activeLayers, setActiveLayers, selectedHazard, setSelectedHazard }: LayerPanelProps) {
-  const toggleLayer = (layerId: string) => {
-    setActiveLayers({
-      ...activeLayers,
-      [layerId]: !activeLayers[layerId]
-    });
+export function LayerPanel({
+  activeLayers,
+  setActiveLayers,
+  selectedHazard,
+  setSelectedHazard,
+}: LayerPanelProps) {
+  // 3. The 'layerId' parameter is now strongly typed.
+  // It can only be one of the keys from the ActiveLayers type.
+  const toggleLayer = (layerId: keyof ActiveLayers) => {
+    // We use a functional update to ensure we have the latest state
+    setActiveLayers((prevLayers) => ({
+      ...prevLayers,
+      [layerId]: !prevLayers[layerId],
+    }));
   };
 
   return (

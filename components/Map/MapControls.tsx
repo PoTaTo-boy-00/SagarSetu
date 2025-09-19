@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { ZoomIn, ZoomOut, RotateCcw, Layers } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { ZoomIn, ZoomOut, RotateCcw, Layers } from "lucide-react";
 
 export function MapControls() {
   return (

@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useAuth } from '@/context/AuthContext';
-import { Bell, User, LogOut } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { useAuth } from "@/context/AuthContext";
+import { Bell, User, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -11,8 +11,10 @@ export function Header() {
   return (
     <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6">
       <div>
-        <h2 className="text-xl font-semibold text-slate-800">INCOIS Marine Hazard Management System</h2>
-        <p className="text-sm text-slate-600">Real-time marine disaster monitoring and alert management platform</p>
+        <h2 className="text-xl font-semibold text-slate-800">Sagar Setu</h2>
+        <p className="text-sm text-slate-600">
+          Real-time coastal disaster monitoring and alert management platform
+        </p>
       </div>
 
       <div className="flex items-center space-x-4">
@@ -27,7 +29,9 @@ export function Header() {
           <User className="w-6 h-6 text-slate-600" />
           <div className="text-sm">
             <div className="font-medium">{user?.name}</div>
-            <div className="text-slate-500 capitalize">{user?.role} • {user?.organization}</div>
+            <div className="text-slate-500 capitalize">
+              {user?.role} • {user?.organization}
+            </div>
           </div>
         </div>
 

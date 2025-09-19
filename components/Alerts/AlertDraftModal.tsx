@@ -1,14 +1,19 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Send, Eye, AlertTriangle } from 'lucide-react';
-import { toast } from 'sonner';
+import { useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Send, Eye, AlertTriangle } from "lucide-react";
+import { toast } from "sonner";
 
 interface AlertCluster {
   id: string;
@@ -16,7 +21,7 @@ interface AlertCluster {
   location: string;
   confidence: number;
   reportCount: number;
-  severity: 'low' | 'medium' | 'high';
+  severity: "low" | "medium" | "high";
   affectedArea: string;
   population: number;
   evidence: {
@@ -33,12 +38,23 @@ interface AlertDraftModalProps {
   onClose: () => void;
 }
 
-export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalProps) {
+export function AlertDraftModal({
+  cluster,
+  isOpen,
+  onClose,
+}: AlertDraftModalProps) {
   const [alertData, setAlertData] = useState({
-    alertLevel: cluster.severity === 'high' ? 'HIGH' : cluster.severity === 'medium' ? 'MEDIUM' : 'LOW',
+    alertLevel:
+      cluster.severity === "high"
+        ? "HIGH"
+        : cluster.severity === "medium"
+        ? "MEDIUM"
+        : "LOW",
     alertTitle: `${cluster.hazardType} Alert - ${cluster.location}`,
     description: generateAutoDescription(cluster),
-    validUntil: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 16),
+    validUntil: new Date(Date.now() + 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 16),
     affectedAreas: cluster.location,
     recommendedActions: generateRecommendedActions(cluster.hazardType),
   });
@@ -51,36 +67,52 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
       evidenceText.push(`${cluster.evidence.citizenReports} citizen reports`);
     }
     if (cluster.evidence.satelliteConfirmed) {
-      evidenceText.push('satellite imagery confirmation');
+      evidenceText.push("satellite imagery confirmation");
     }
     if (cluster.evidence.sensorData) {
-      evidenceText.push('sensor data validation');
+      evidenceText.push("sensor data validation");
     }
 
-    return `${cluster.hazardType} detected in ${cluster.location} area. AI analysis shows ${cluster.confidence}% confidence based on ${evidenceText.join(', ')}. Affected area: ${cluster.affectedArea}. Estimated population at risk: ${cluster.population.toLocaleString()}.`;
+    return `${cluster.hazardType} detected in ${
+      cluster.location
+    } area. AI analysis shows ${
+      cluster.confidence
+    }% confidence based on ${evidenceText.join(", ")}. Affected area: ${
+      cluster.affectedArea
+    }. Estimated population at risk: ${cluster.population.toLocaleString()}.`;
   }
 
   function generateRecommendedActions(hazardType: string): string {
-    const actions = {
-      'Oil Spill': 'Avoid contact with contaminated water. Report oil-covered marine life. Stay away from affected beaches.',
-      'High Waves': 'Avoid sea activities. Stay away from coastal areas. Secure boats and maritime equipment.',
-      'Coastal Erosion': 'Evacuate at-risk structures. Avoid cliff edges. Report infrastructure damage.',
-      'Cyclone': 'Move to higher ground. Secure outdoor equipment. Prepare emergency supplies.'
+    const actions: Record<string, string> = {
+      "Oil Spill":
+        "Avoid contact with contaminated water. Report oil-covered marine life. Stay away from affected beaches.",
+      "High Waves":
+        "Avoid sea activities. Stay away from coastal areas. Secure boats and maritime equipment.",
+      "Coastal Erosion":
+        "Evacuate at-risk structures. Avoid cliff edges. Report infrastructure damage.",
+      Cyclone:
+        "Move to higher ground. Secure outdoor equipment. Prepare emergency supplies.",
     };
-    return actions[hazardType] || 'Follow local authority guidance and monitor situation updates.';
+    return (
+      actions[hazardType] ||
+      "Follow local authority guidance and monitor situation updates."
+    );
   }
 
   const handleSendAlert = () => {
     // Simulate API call to INCOIS
-    toast.success('Alert successfully sent to INCOIS system');
+    toast.success("Alert successfully sent to INCOIS system");
     onClose();
   };
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'HIGH': return 'bg-red-100 text-red-800 border-red-200';
-      case 'MEDIUM': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      default: return 'bg-green-100 text-green-800 border-green-200';
+      case "HIGH":
+        return "bg-red-100 text-red-800 border-red-200";
+      case "MEDIUM":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      default:
+        return "bg-green-100 text-green-800 border-green-200";
     }
   };
 
@@ -111,7 +143,12 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
               <Input
                 id="alertTitle"
                 value={alertData.alertTitle}
-                onChange={(e) => setAlertData(prev => ({ ...prev, alertTitle: e.target.value }))}
+                onChange={(e) =>
+                  setAlertData((prev) => ({
+                    ...prev,
+                    alertTitle: e.target.value,
+                  }))
+                }
                 className="mt-1"
               />
             </div>
@@ -121,7 +158,12 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
               <Textarea
                 id="description"
                 value={alertData.description}
-                onChange={(e) => setAlertData(prev => ({ ...prev, description: e.target.value }))}
+                onChange={(e) =>
+                  setAlertData((prev) => ({
+                    ...prev,
+                    description: e.target.value,
+                  }))
+                }
                 rows={4}
                 className="mt-1"
               />
@@ -133,7 +175,12 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
                 id="validUntil"
                 type="datetime-local"
                 value={alertData.validUntil}
-                onChange={(e) => setAlertData(prev => ({ ...prev, validUntil: e.target.value }))}
+                onChange={(e) =>
+                  setAlertData((prev) => ({
+                    ...prev,
+                    validUntil: e.target.value,
+                  }))
+                }
                 className="mt-1"
               />
             </div>
@@ -143,7 +190,12 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
               <Input
                 id="affectedAreas"
                 value={alertData.affectedAreas}
-                onChange={(e) => setAlertData(prev => ({ ...prev, affectedAreas: e.target.value }))}
+                onChange={(e) =>
+                  setAlertData((prev) => ({
+                    ...prev,
+                    affectedAreas: e.target.value,
+                  }))
+                }
                 className="mt-1"
               />
             </div>
@@ -153,7 +205,12 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
               <Textarea
                 id="recommendedActions"
                 value={alertData.recommendedActions}
-                onChange={(e) => setAlertData(prev => ({ ...prev, recommendedActions: e.target.value }))}
+                onChange={(e) =>
+                  setAlertData((prev) => ({
+                    ...prev,
+                    recommendedActions: e.target.value,
+                  }))
+                }
                 rows={3}
                 className="mt-1"
               />
@@ -167,27 +224,49 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>AI Confidence:</span>
-                  <span className="font-medium text-green-600">{cluster.confidence}%</span>
+                  <span className="font-medium text-green-600">
+                    {cluster.confidence}%
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Citizen Reports:</span>
-                  <span className="font-medium">{cluster.evidence.citizenReports}</span>
+                  <span className="font-medium">
+                    {cluster.evidence.citizenReports}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Satellite Data:</span>
-                  <span className={cluster.evidence.satelliteConfirmed ? 'text-green-600' : 'text-red-600'}>
-                    {cluster.evidence.satelliteConfirmed ? 'Confirmed' : 'Not Available'}
+                  <span
+                    className={
+                      cluster.evidence.satelliteConfirmed
+                        ? "text-green-600"
+                        : "text-red-600"
+                    }
+                  >
+                    {cluster.evidence.satelliteConfirmed
+                      ? "Confirmed"
+                      : "Not Available"}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Sensor Data:</span>
-                  <span className={cluster.evidence.sensorData ? 'text-green-600' : 'text-red-600'}>
-                    {cluster.evidence.sensorData ? 'Available' : 'Not Available'}
+                  <span
+                    className={
+                      cluster.evidence.sensorData
+                        ? "text-green-600"
+                        : "text-red-600"
+                    }
+                  >
+                    {cluster.evidence.sensorData
+                      ? "Available"
+                      : "Not Available"}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Social Media:</span>
-                  <span className="font-medium">{cluster.evidence.socialMediaMentions} mentions</span>
+                  <span className="font-medium">
+                    {cluster.evidence.socialMediaMentions} mentions
+                  </span>
                 </div>
               </div>
             </div>
@@ -215,9 +294,13 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
             </div>
 
             <div className="bg-green-50 p-4 rounded-lg">
-              <h4 className="font-medium mb-2 text-green-800">XAI Evidence Trail</h4>
+              <h4 className="font-medium mb-2 text-green-800">
+                XAI Evidence Trail
+              </h4>
               <p className="text-sm text-green-700">
-                This alert is generated based on explainable AI analysis combining multiple data sources with confidence scoring and evidence correlation.
+                This alert is generated based on explainable AI analysis
+                combining multiple data sources with confidence scoring and
+                evidence correlation.
               </p>
             </div>
           </div>
@@ -228,12 +311,9 @@ export function AlertDraftModal({ cluster, isOpen, onClose }: AlertDraftModalPro
             Cancel
           </Button>
           <div className="flex space-x-2">
-            <Button
-              variant="outline"
-              onClick={() => setIsPreview(!isPreview)}
-            >
+            <Button variant="outline" onClick={() => setIsPreview(!isPreview)}>
               <Eye className="w-4 h-4 mr-2" />
-              {isPreview ? 'Edit' : 'Preview'}
+              {isPreview ? "Edit" : "Preview"}
             </Button>
             <Button
               className="bg-orange-600 hover:bg-orange-700"
