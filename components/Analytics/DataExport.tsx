@@ -1,27 +1,53 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Download, FileText, Database, Map, BarChart3 } from 'lucide-react';
-import { toast } from 'sonner';
+import { useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Download, FileText, Database, Map, BarChart3 } from "lucide-react";
+import { toast } from "sonner";
 
 const exportOptions = [
-  { id: 'reports', label: 'Citizen Reports', description: 'All verified and pending reports', icon: FileText },
-  { id: 'alerts', label: 'INCOIS Alerts', description: 'Generated alerts and responses', icon: Database },
-  { id: 'geo', label: 'Geographic Data', description: 'Coordinate-based hazard locations', icon: Map },
-  { id: 'analytics', label: 'Analytics Data', description: 'Processed insights and trends', icon: BarChart3 },
+  {
+    id: "reports",
+    label: "Citizen Reports",
+    description: "All verified and pending reports",
+    icon: FileText,
+  },
+  {
+    id: "alerts",
+    label: "INCOIS Alerts",
+    description: "Generated alerts and responses",
+    icon: Database,
+  },
+  {
+    id: "geo",
+    label: "Geographic Data",
+    description: "Coordinate-based hazard locations",
+    icon: Map,
+  },
+  {
+    id: "analytics",
+    label: "Analytics Data",
+    description: "Processed insights and trends",
+    icon: BarChart3,
+  },
 ];
 
 const formats = [
-  { value: 'geojson', label: 'GeoJSON', description: 'Geographic data format' },
-  { value: 'csv', label: 'CSV', description: 'Comma-separated values' },
-  { value: 'json', label: 'JSON', description: 'JavaScript Object Notation' },
-  { value: 'xlsx', label: 'Excel', description: 'Microsoft Excel format' },
+  { value: "geojson", label: "GeoJSON", description: "Geographic data format" },
+  { value: "csv", label: "CSV", description: "Comma-separated values" },
+  { value: "json", label: "JSON", description: "JavaScript Object Notation" },
+  { value: "xlsx", label: "Excel", description: "Microsoft Excel format" },
 ];
 
 interface DataExportProps {
@@ -31,30 +57,34 @@ interface DataExportProps {
 
 export function DataExport({ timeRange, region }: DataExportProps) {
   const [selectedData, setSelectedData] = useState<string[]>([]);
-  const [exportFormat, setExportFormat] = useState('');
-  const [customFilename, setCustomFilename] = useState('');
+  const [exportFormat, setExportFormat] = useState("");
+  const [customFilename, setCustomFilename] = useState("");
   const [includeMetadata, setIncludeMetadata] = useState(true);
 
   const handleDataToggle = (dataId: string) => {
-    setSelectedData(prev => 
-      prev.includes(dataId) 
-        ? prev.filter(id => id !== dataId)
+    setSelectedData((prev) =>
+      prev.includes(dataId)
+        ? prev.filter((id) => id !== dataId)
         : [...prev, dataId]
     );
   };
 
   const handleExport = () => {
     if (selectedData.length === 0) {
-      toast.error('Please select at least one data type to export');
+      toast.error("Please select at least one data type to export");
       return;
     }
     if (!exportFormat) {
-      toast.error('Please select an export format');
+      toast.error("Please select an export format");
       return;
     }
 
     // Simulate export process
-    toast.success(`Export started for ${selectedData.length} data types in ${exportFormat.toUpperCase()} format`);
+    toast.success(
+      `Export started for ${
+        selectedData.length
+      } data types in ${exportFormat.toUpperCase()} format`
+    );
   };
 
   const getEstimatedSize = () => {
@@ -62,10 +92,16 @@ export function DataExport({ timeRange, region }: DataExportProps) {
       reports: 2.5,
       alerts: 0.8,
       geo: 1.2,
-      analytics: 3.1
+      analytics: 3.1,
     };
-    
-    return selectedData.reduce((total, dataId) => total + (baseSizes[dataId] || 0), 0).toFixed(1);
+
+    return selectedData
+      .reduce(
+        (total, dataId) =>
+          total + (baseSizes[dataId as keyof typeof baseSizes] || 0),
+        0
+      )
+      .toFixed(1);
   };
 
   return (
@@ -95,7 +131,9 @@ export function DataExport({ timeRange, region }: DataExportProps) {
         </Card>
         <Card className="p-4">
           <div className="text-center">
-            <div className="text-3xl font-bold text-purple-600">{getEstimatedSize()} MB</div>
+            <div className="text-3xl font-bold text-purple-600">
+              {getEstimatedSize()} MB
+            </div>
             <div className="text-sm text-gray-600">Estimated Size</div>
             <div className="text-xs text-purple-600">Selected data</div>
           </div>
@@ -108,7 +146,10 @@ export function DataExport({ timeRange, region }: DataExportProps) {
           <h3 className="text-lg font-semibold mb-4">Select Data Types</h3>
           <div className="space-y-4">
             {exportOptions.map((option) => (
-              <div key={option.id} className="flex items-start space-x-3 p-3 border rounded-lg hover:bg-gray-50">
+              <div
+                key={option.id}
+                className="flex items-start space-x-3 p-3 border rounded-lg hover:bg-gray-50"
+              >
                 <Checkbox
                   checked={selectedData.includes(option.id)}
                   onCheckedChange={() => handleDataToggle(option.id)}
@@ -118,7 +159,9 @@ export function DataExport({ timeRange, region }: DataExportProps) {
                     <option.icon className="w-4 h-4 text-blue-600" />
                     <span className="font-medium">{option.label}</span>
                   </div>
-                  <p className="text-sm text-gray-600 mt-1">{option.description}</p>
+                  <p className="text-sm text-gray-600 mt-1">
+                    {option.description}
+                  </p>
                 </div>
               </div>
             ))}
@@ -128,7 +171,9 @@ export function DataExport({ timeRange, region }: DataExportProps) {
             <div className="flex items-center space-x-3">
               <Checkbox
                 checked={includeMetadata}
-                onCheckedChange={setIncludeMetadata}
+                onCheckedChange={(checked) =>
+                  setIncludeMetadata(checked === true)
+                }
               />
               <Label>Include metadata and system information</Label>
             </div>
@@ -138,7 +183,7 @@ export function DataExport({ timeRange, region }: DataExportProps) {
         {/* Export Configuration */}
         <Card className="p-6">
           <h3 className="text-lg font-semibold mb-4">Export Configuration</h3>
-          
+
           <div className="space-y-4">
             <div>
               <Label htmlFor="format">Export Format</Label>
@@ -151,7 +196,9 @@ export function DataExport({ timeRange, region }: DataExportProps) {
                     <SelectItem key={format.value} value={format.value}>
                       <div>
                         <div className="font-medium">{format.label}</div>
-                        <div className="text-xs text-gray-500">{format.description}</div>
+                        <div className="text-xs text-gray-500">
+                          {format.description}
+                        </div>
                       </div>
                     </SelectItem>
                   ))}
@@ -176,10 +223,24 @@ export function DataExport({ timeRange, region }: DataExportProps) {
             <div className="bg-gray-50 p-4 rounded-lg">
               <h4 className="font-medium mb-2">Applied Filters</h4>
               <div className="text-sm space-y-1">
-                <div>Time Range: <span className="font-medium">{timeRange}</span></div>
-                <div>Region: <span className="font-medium">{region}</span></div>
-                <div>Data Types: <span className="font-medium">{selectedData.length} selected</span></div>
-                <div>Format: <span className="font-medium">{exportFormat || 'Not selected'}</span></div>
+                <div>
+                  Time Range: <span className="font-medium">{timeRange}</span>
+                </div>
+                <div>
+                  Region: <span className="font-medium">{region}</span>
+                </div>
+                <div>
+                  Data Types:{" "}
+                  <span className="font-medium">
+                    {selectedData.length} selected
+                  </span>
+                </div>
+                <div>
+                  Format:{" "}
+                  <span className="font-medium">
+                    {exportFormat || "Not selected"}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -215,7 +276,9 @@ export function DataExport({ timeRange, region }: DataExportProps) {
             </thead>
             <tbody>
               <tr className="border-b hover:bg-gray-50">
-                <td className="p-2 font-medium">marine_hazard_2025_01_15.geojson</td>
+                <td className="p-2 font-medium">
+                  marine_hazard_2025_01_15.geojson
+                </td>
                 <td className="p-2">Reports, Geographic</td>
                 <td className="p-2">GeoJSON</td>
                 <td className="p-2">3.2 MB</td>
@@ -233,7 +296,9 @@ export function DataExport({ timeRange, region }: DataExportProps) {
                 </td>
               </tr>
               <tr className="border-b hover:bg-gray-50">
-                <td className="p-2 font-medium">analytics_report_weekly.xlsx</td>
+                <td className="p-2 font-medium">
+                  analytics_report_weekly.xlsx
+                </td>
                 <td className="p-2">Analytics, Alerts</td>
                 <td className="p-2">Excel</td>
                 <td className="p-2">1.8 MB</td>
