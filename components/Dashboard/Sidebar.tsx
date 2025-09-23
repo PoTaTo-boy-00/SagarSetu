@@ -42,12 +42,12 @@ const navigationItems = [
     icon: BarChart3,
     requiredRole: "analyst",
   },
-  // {
-  //   id: "ai-assistant",
-  //   label: "AI Assistant",
-  //   icon: MessageCircle,
-  //   requiredRole: "analyst",
-  // },
+  {
+    id: "ai-assistant",
+    label: "AI Assistant",
+    icon: MessageCircle,
+    requiredRole: "analyst",
+  },
   {
     id: "health",
     label: "System Health",
