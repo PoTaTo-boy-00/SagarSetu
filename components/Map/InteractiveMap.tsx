@@ -2,13 +2,8 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import Maps from "./Maps";
 
-interface MapProps {
-  activeLayers: Record<string, boolean>;
-  selectedHazard: string | null;
-}
-
+// Types
 interface HazardReport {
   id: string;
   type: "oil_spill" | "high_waves" | "coastal_erosion" | "cyclone";
@@ -20,6 +15,22 @@ interface HazardReport {
   timestamp: string;
 }
 
+interface MapProps {
+  activeLayers: Record<string, boolean>;
+  selectedHazard: string | null;
+}
+
+// Dynamic import for the map component
+const DynamicMap = dynamic(() => import("./Maps"), {
+  loading: () => (
+    <div className="h-full w-full bg-gray-200 animate-pulse flex items-center justify-center">
+      <p className="text-gray-500">Loading Map...</p>
+    </div>
+  ),
+  ssr: false,
+});
+
+// Mock data
 const mockReports: HazardReport[] = [
   {
     id: "1",
@@ -63,35 +74,25 @@ const mockReports: HazardReport[] = [
   },
 ];
 
-// ✅ dynamic import OUTSIDE component
-const DynamicMap = dynamic(() => import("@/components/Map/Maps"), {
-  loading: () => (
-    <div className="h-full w-full bg-gray-200 animate-pulse flex items-center justify-center">
-      <p className="text-gray-500">Loading Map...</p>
-    </div>
-  ),
-  ssr: false,
-});
-
 export function InteractiveMap({ activeLayers, selectedHazard }: MapProps) {
   const [selectedReport, setSelectedReport] = useState<HazardReport | null>(
     null
   );
-  const [mapKey, setMapKey] = useState(Date.now());
   const initialPosition: [number, number] = [15.9129, 79.74];
 
   const filteredReports = selectedHazard
     ? mockReports.filter((report) => report.type === selectedHazard)
     : mockReports;
 
+  const displayReports = activeLayers.citizenReports ? filteredReports : [];
+
   return (
     <div className="h-full relative">
       <DynamicMap
-        // key={mapKey}
         position={initialPosition}
         zoom={5}
-        reports={activeLayers.citizenReports ? filteredReports : []}
-        onReportClick={(report: HazardReport) => setSelectedReport(report)}
+        reports={displayReports}
+        onReportClick={setSelectedReport}
         activeLayers={activeLayers}
       />
 
@@ -104,7 +105,7 @@ export function InteractiveMap({ activeLayers, selectedHazard }: MapProps) {
             </h3>
             <button
               onClick={() => setSelectedReport(null)}
-              className="text-gray-500 hover:text-gray-700"
+              className="text-gray-500 hover:text-gray-700 text-lg"
             >
               ✕
             </button>
