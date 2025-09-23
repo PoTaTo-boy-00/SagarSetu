@@ -1,13 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 
-interface MapProps {
-  activeLayers: Record<string, boolean>;
-  selectedHazard: string | null;
-}
-
+// Types
 interface HazardReport {
   id: string;
   type: "oil_spill" | "high_waves" | "coastal_erosion" | "cyclone";
@@ -19,6 +15,22 @@ interface HazardReport {
   timestamp: string;
 }
 
+interface MapProps {
+  activeLayers: Record<string, boolean>;
+  selectedHazard: string | null;
+}
+
+// Dynamic import for the map component
+const DynamicMap = dynamic(() => import("./Maps"), {
+  loading: () => (
+    <div className="h-full w-full bg-gray-200 animate-pulse flex items-center justify-center">
+      <p className="text-gray-500">Loading Map...</p>
+    </div>
+  ),
+  ssr: false,
+});
+
+// Mock data
 const mockReports: HazardReport[] = [
   {
     id: "1",
@@ -66,50 +78,34 @@ export function InteractiveMap({ activeLayers, selectedHazard }: MapProps) {
   const [selectedReport, setSelectedReport] = useState<HazardReport | null>(
     null
   );
-
-  // Dynamically import the Maps component
-  const Map = useMemo(
-    () =>
-      dynamic(() => import("@/components/Map/Maps"), {
-        loading: () => (
-          <div className="h-full w-full bg-gray-200 animate-pulse flex items-center justify-center">
-            <p className="text-gray-500">Loading Map...</p>
-          </div>
-        ),
-        ssr: false,
-      }),
-    []
-  );
-
-  const initialPosition: [number, number] = [15.9129, 79.74]; // Centered on India
+  const initialPosition: [number, number] = [15.9129, 79.74];
 
   const filteredReports = selectedHazard
     ? mockReports.filter((report) => report.type === selectedHazard)
     : mockReports;
 
+  const displayReports = activeLayers.citizenReports ? filteredReports : [];
+
   return (
     <div className="h-full relative">
-      <Map
+      <DynamicMap
         position={initialPosition}
         zoom={5}
-        reports={activeLayers.citizenReports ? filteredReports : []} // Pass filtered reports to the map
-        onReportClick={(report) => setSelectedReport(report)} // Handle click events from the map
-        activeLayers={activeLayers} // Pass the active layers state down
+        reports={displayReports}
+        onReportClick={setSelectedReport}
+        activeLayers={activeLayers}
       />
 
-      {/* The rest of your UI overlays can stay here, as they are not tied to geographic coordinates */}
-
-      {/* Selected Report Details Panel */}
+      {/* Selected Report Details */}
       {selectedReport && (
         <div className="absolute top-4 right-4 bg-white p-4 rounded-lg shadow-lg w-80 z-[1000]">
-          {/* This UI is correct and remains unchanged */}
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-semibold text-lg capitalize">
               {selectedReport.type.replace("_", " ")} Report
             </h3>
             <button
               onClick={() => setSelectedReport(null)}
-              className="text-gray-500 hover:text-gray-700"
+              className="text-gray-500 hover:text-gray-700 text-lg"
             >
               ✕
             </button>
