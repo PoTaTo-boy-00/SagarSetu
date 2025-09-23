@@ -1,9 +1,17 @@
-'use client';
+"use client";
 
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { X, MapPin, Clock, User, Camera, Satellite, BarChart3 } from 'lucide-react';
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  X,
+  MapPin,
+  Clock,
+  User,
+  Camera,
+  Satellite,
+  BarChart3,
+} from "lucide-react";
 
 interface Report {
   id: string;
@@ -12,8 +20,8 @@ interface Report {
   reporter: string;
   trustScore: number;
   timestamp: string;
-  status: 'pending' | 'verified' | 'rejected';
-  severity: 'low' | 'medium' | 'high';
+  status: "pending" | "verified" | "rejected";
+  severity: "low" | "medium" | "high";
   description: string;
   hasPhoto: boolean;
   coordinates: [number, number];
@@ -52,21 +60,29 @@ export function ReportDetails({ report, onClose }: ReportDetailsProps) {
             </div>
             <div>
               <span className="text-gray-600">Severity:</span>
-              <Badge className={
-                report.severity === 'high' ? 'bg-red-50 text-red-600' : 
-                report.severity === 'medium' ? 'bg-yellow-50 text-yellow-600' : 
-                'bg-green-50 text-green-600'
-              }>
+              <Badge
+                className={
+                  report.severity === "high"
+                    ? "bg-red-50 text-red-600"
+                    : report.severity === "medium"
+                    ? "bg-yellow-50 text-yellow-600"
+                    : "bg-green-50 text-green-600"
+                }
+              >
                 {report.severity.toUpperCase()}
               </Badge>
             </div>
             <div>
               <span className="text-gray-600">Status:</span>
-              <Badge className={
-                report.status === 'verified' ? 'bg-green-50 text-green-600' :
-                report.status === 'rejected' ? 'bg-red-50 text-red-600' :
-                'bg-yellow-50 text-yellow-600'
-              }>
+              <Badge
+                className={
+                  report.status === "verified"
+                    ? "bg-green-50 text-green-600"
+                    : report.status === "rejected"
+                    ? "bg-red-50 text-red-600"
+                    : "bg-yellow-50 text-yellow-600"
+                }
+              >
                 {report.status.toUpperCase()}
               </Badge>
             </div>
@@ -86,7 +102,9 @@ export function ReportDetails({ report, onClose }: ReportDetailsProps) {
             </div>
             <div>
               <span className="text-gray-600">Coordinates:</span>
-              <div className="font-medium">{report.coordinates[0]}, {report.coordinates[1]}</div>
+              <div className="font-medium">
+                {report.coordinates[0]}, {report.coordinates[1]}
+              </div>
             </div>
             <div className="flex items-center space-x-1">
               <Clock className="w-4 h-4 text-gray-500" />
@@ -155,15 +173,21 @@ export function ReportDetails({ report, onClose }: ReportDetailsProps) {
           <div className="space-y-3 text-sm">
             <div className="bg-blue-50 p-3 rounded">
               <div className="font-medium text-blue-800">Satellite Data</div>
-              <div className="text-blue-600">Anomaly detected in recent imagery - 78% confidence</div>
+              <div className="text-blue-600">
+                Anomaly detected in recent imagery - 78% confidence
+              </div>
             </div>
             <div className="bg-green-50 p-3 rounded">
               <div className="font-medium text-green-800">Sensor Data</div>
-              <div className="text-green-600">Nearby buoy confirms unusual water conditions</div>
+              <div className="text-green-600">
+                Nearby buoy confirms unusual water conditions
+              </div>
             </div>
             <div className="bg-purple-50 p-3 rounded">
               <div className="font-medium text-purple-800">Social Media</div>
-              <div className="text-purple-600">5 related posts found within 2km radius</div>
+              <div className="text-purple-600">
+                5 related posts found within 2km radius
+              </div>
             </div>
           </div>
         </div>
@@ -173,7 +197,7 @@ export function ReportDetails({ report, onClose }: ReportDetailsProps) {
           <Button className="flex-1" variant="outline">
             View on Map
           </Button>
-          {report.status === 'pending' && (
+          {report.status === "pending" && (
             <>
               <Button className="flex-1 bg-green-600 hover:bg-green-700">
                 Verify Report

@@ -1,29 +1,42 @@
-'use client';
+"use client";
 
-import { Card } from '@/components/ui/card';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
+import { Card } from "@/components/ui/card";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+} from "recharts";
 
 const hourlyData = [
-  { time: '00:00', reports: 12, verified: 8, alerts: 2 },
-  { time: '06:00', reports: 18, verified: 14, alerts: 3 },
-  { time: '12:00', reports: 35, verified: 25, alerts: 6 },
-  { time: '18:00', reports: 28, verified: 20, alerts: 4 },
+  { time: "00:00", reports: 12, verified: 8, alerts: 2 },
+  { time: "06:00", reports: 18, verified: 14, alerts: 3 },
+  { time: "12:00", reports: 35, verified: 25, alerts: 6 },
+  { time: "18:00", reports: 28, verified: 20, alerts: 4 },
 ];
 
 const hazardData = [
-  { name: 'Oil Spill', count: 45, trend: '+12%' },
-  { name: 'High Waves', count: 38, trend: '+8%' },
-  { name: 'Coastal Erosion', count: 23, trend: '-5%' },
-  { name: 'Cyclone', count: 15, trend: '+25%' },
+  { name: "Oil Spill", count: 45, trend: "+12%" },
+  { name: "High Waves", count: 38, trend: "+8%" },
+  { name: "Coastal Erosion", count: 23, trend: "-5%" },
+  { name: "Cyclone", count: 15, trend: "+25%" },
 ];
 
 const responseTimeData = [
-  { type: 'Verification', time: 23, target: 30 },
-  { type: 'Alert Generation', time: 8, target: 15 },
-  { type: 'INCOIS Integration', time: 12, target: 20 },
+  { type: "Verification", time: 23, target: 30 },
+  { type: "Alert Generation", time: 8, target: 15 },
+  { type: "INCOIS Integration", time: 12, target: 20 },
 ];
 
-const COLORS = ['#0369a1', '#0d9488', '#ea580c', '#7c3aed'];
+const COLORS = ["#0369a1", "#0d9488", "#ea580c", "#7c3aed"];
 
 interface TemporalAnalysisProps {
   timeRange: string;
@@ -68,23 +81,45 @@ export function TemporalAnalysis({ timeRange, region }: TemporalAnalysisProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Report Volume Over Time */}
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Report Volume & Verification Trends</h3>
+          <h3 className="text-lg font-semibold mb-4">
+            Report Volume & Verification Trends
+          </h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={hourlyData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="time" />
               <YAxis />
               <Tooltip />
-              <Line type="monotone" dataKey="reports" stroke="#0369a1" strokeWidth={2} name="Total Reports" />
-              <Line type="monotone" dataKey="verified" stroke="#0d9488" strokeWidth={2} name="Verified" />
-              <Line type="monotone" dataKey="alerts" stroke="#ea580c" strokeWidth={2} name="Alerts" />
+              <Line
+                type="monotone"
+                dataKey="reports"
+                stroke="#0369a1"
+                strokeWidth={2}
+                name="Total Reports"
+              />
+              <Line
+                type="monotone"
+                dataKey="verified"
+                stroke="#0d9488"
+                strokeWidth={2}
+                name="Verified"
+              />
+              <Line
+                type="monotone"
+                dataKey="alerts"
+                stroke="#ea580c"
+                strokeWidth={2}
+                name="Alerts"
+              />
             </LineChart>
           </ResponsiveContainer>
         </Card>
 
         {/* Hazard Type Distribution */}
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Hazard Type Distribution</h3>
+          <h3 className="text-lg font-semibold mb-4">
+            Hazard Type Distribution
+          </h3>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -92,13 +127,18 @@ export function TemporalAnalysis({ timeRange, region }: TemporalAnalysisProps) {
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                label={({ name, percent }) =>
+                  `${name} ${(percent * 100).toFixed(0)}%`
+                }
                 outerRadius={80}
                 fill="#8884d8"
                 dataKey="count"
               >
                 {hazardData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                  />
                 ))}
               </Pie>
               <Tooltip />
@@ -108,12 +148,16 @@ export function TemporalAnalysis({ timeRange, region }: TemporalAnalysisProps) {
 
         {/* Response Time Analysis */}
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Response Time Performance</h3>
+          <h3 className="text-lg font-semibold mb-4">
+            Response Time Performance
+          </h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={responseTimeData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="type" />
-              <YAxis label={{ value: 'Minutes', angle: -90, position: 'insideLeft' }} />
+              <YAxis
+                label={{ value: "Minutes", angle: -90, position: "insideLeft" }}
+              />
               <Tooltip />
               <Bar dataKey="time" fill="#0369a1" name="Actual Time" />
               <Bar dataKey="target" fill="#e5e7eb" name="Target Time" />
@@ -123,39 +167,59 @@ export function TemporalAnalysis({ timeRange, region }: TemporalAnalysisProps) {
 
         {/* Spike Detection */}
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Activity Spikes & Anomalies</h3>
+          <h3 className="text-lg font-semibold mb-4">
+            Activity Spikes & Anomalies
+          </h3>
           <div className="space-y-4">
             <div className="bg-red-50 p-4 rounded-lg">
               <div className="flex justify-between items-center">
                 <div>
-                  <h4 className="font-medium text-red-800">High Activity Detected</h4>
-                  <p className="text-sm text-red-600">Chennai Port Area - 340% increase</p>
+                  <h4 className="font-medium text-red-800">
+                    High Activity Detected
+                  </h4>
+                  <p className="text-sm text-red-600">
+                    Chennai Port Area - 340% increase
+                  </p>
                 </div>
                 <div className="text-2xl font-bold text-red-600">27</div>
               </div>
-              <p className="text-xs text-red-500 mt-2">Last 2 hours vs same period yesterday</p>
+              <p className="text-xs text-red-500 mt-2">
+                Last 2 hours vs same period yesterday
+              </p>
             </div>
-            
+
             <div className="bg-yellow-50 p-4 rounded-lg">
               <div className="flex justify-between items-center">
                 <div>
-                  <h4 className="font-medium text-yellow-800">Unusual Pattern</h4>
-                  <p className="text-sm text-yellow-600">Goa Coastal - High Wave reports surge</p>
+                  <h4 className="font-medium text-yellow-800">
+                    Unusual Pattern
+                  </h4>
+                  <p className="text-sm text-yellow-600">
+                    Goa Coastal - High Wave reports surge
+                  </p>
                 </div>
                 <div className="text-2xl font-bold text-yellow-600">18</div>
               </div>
-              <p className="text-xs text-yellow-500 mt-2">Correlates with weather warning issuance</p>
+              <p className="text-xs text-yellow-500 mt-2">
+                Correlates with weather warning issuance
+              </p>
             </div>
 
             <div className="bg-green-50 p-4 rounded-lg">
               <div className="flex justify-between items-center">
                 <div>
-                  <h4 className="font-medium text-green-800">Normal Activity</h4>
-                  <p className="text-sm text-green-600">Kerala Coast - Stable reporting</p>
+                  <h4 className="font-medium text-green-800">
+                    Normal Activity
+                  </h4>
+                  <p className="text-sm text-green-600">
+                    Kerala Coast - Stable reporting
+                  </p>
                 </div>
                 <div className="text-2xl font-bold text-green-600">12</div>
               </div>
-              <p className="text-xs text-green-500 mt-2">Within expected range</p>
+              <p className="text-xs text-green-500 mt-2">
+                Within expected range
+              </p>
             </div>
           </div>
         </Card>

@@ -185,7 +185,7 @@ export function Maps({
           {activeLayers.hotspots && <HotspotLayer />}
           {activeLayers.socialMedia && <SocialMediaHeatmap />}
 
-          <MapFlyTo reports={reports} />
+          {/* <MapFlyTo reports={reports} /> */}
         </MapContainer>
       </MapErrorBoundary>
     ),
