@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -79,6 +79,13 @@ const mockReports: Report[] = [
   },
 ];
 
+// ✅ Auto-verification rules
+const autoVerifyReport = (report: Report) => {
+  if (report.trustScore >= 80 && report.hasPhoto) return "verified";
+  if (report.trustScore < 50) return "rejected";
+  return "pending";
+};
+
 export function ReportConsole() {
   const [reports, setReports] = useState(mockReports);
   const [selectedReport, setSelectedReport] = useState<Report | null>(null);
@@ -88,6 +95,16 @@ export function ReportConsole() {
     severity: "all",
   });
   const [searchQuery, setSearchQuery] = useState("");
+
+  // ✅ Auto-verify reports on load
+  useEffect(() => {
+    setReports((prev) =>
+      prev.map((r) => ({
+        ...r,
+        status: autoVerifyReport(r), // apply rules
+      }))
+    );
+  }, []);
 
   const filteredReports = reports.filter((report) => {
     const matchesSearch =
@@ -224,79 +241,88 @@ export function ReportConsole() {
       {/* Reports List */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
-          {filteredReports.map((report) => (
-            <Card
-              key={report.id}
-              className="p-4 hover:shadow-lg transition-shadow"
-            >
-              <div className="flex justify-between items-start mb-3">
-                <div>
-                  <h3 className="font-semibold text-lg">{report.type}</h3>
-                  <div className="flex items-center space-x-2 text-sm text-gray-600">
-                    <MapPin className="w-4 h-4" />
-                    <span>{report.location}</span>
-                  </div>
-                </div>
-                <div className="flex flex-col items-end space-y-1">
-                  <Badge className={getSeverityColor(report.severity)}>
-                    {report.severity.toUpperCase()}
-                  </Badge>
-                  <Badge className={getStatusColor(report.status)}>
-                    {report.status.toUpperCase()}
-                  </Badge>
-                </div>
-              </div>
-
-              <p className="text-sm text-gray-600 mb-3">{report.description}</p>
-
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex items-center space-x-4 text-sm">
-                  <span>Reporter: {report.reporter}</span>
-                  <span>Trust: {report.trustScore}%</span>
-                  {report.hasPhoto && (
-                    <span className="text-blue-600">📷 Photo</span>
-                  )}
-                </div>
-                <div className="flex items-center space-x-1 text-sm text-gray-500">
-                  <Clock className="w-4 h-4" />
-                  <span>{report.timestamp}</span>
-                </div>
-              </div>
-
-              <div className="flex space-x-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelectedReport(report)}
+          {filteredReports.map(
+            (report) =>
+              report.status === "pending" && (
+                <Card
+                  key={report.id}
+                  className="p-4 hover:shadow-lg transition-shadow"
                 >
-                  <Eye className="w-4 h-4 mr-1" />
-                  View Details
-                </Button>
-                {report.status === "pending" && (
-                  <>
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h3 className="font-semibold text-lg">{report.type}</h3>
+                      <div className="flex items-center space-x-2 text-sm text-gray-600">
+                        <MapPin className="w-4 h-4" />
+                        <span>{report.location}</span>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-end space-y-1">
+                      <Badge className={getSeverityColor(report.severity)}>
+                        {report.severity.toUpperCase()}
+                      </Badge>
+                      <Badge className={getStatusColor(report.status)}>
+                        {report.status.toUpperCase()}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-gray-600 mb-3">
+                    {report.description}
+                  </p>
+
+                  <div className="flex justify-between items-center mb-3">
+                    <div className="flex items-center space-x-4 text-sm">
+                      <span>Reporter: {report.reporter}</span>
+                      <span>Trust: {report.trustScore}%</span>
+                      {report.hasPhoto && (
+                        <span className="text-blue-600">📷 Photo</span>
+                      )}
+                    </div>
+                    <div className="flex items-center space-x-1 text-sm text-gray-500">
+                      <Clock className="w-4 h-4" />
+                      <span>{report.timestamp}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-2">
                     <Button
                       variant="outline"
                       size="sm"
-                      className="text-green-600 border-green-600 hover:bg-green-50"
-                      onClick={() => updateReportStatus(report.id, "verified")}
+                      onClick={() => setSelectedReport(report)}
                     >
-                      <CheckCircle className="w-4 h-4 mr-1" />
-                      Verify
+                      <Eye className="w-4 h-4 mr-1" />
+                      View Details
                     </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="text-red-600 border-red-600 hover:bg-red-50"
-                      onClick={() => updateReportStatus(report.id, "rejected")}
-                    >
-                      <XCircle className="w-4 h-4 mr-1" />
-                      Reject
-                    </Button>
-                  </>
-                )}
-              </div>
-            </Card>
-          ))}
+                    {report.status === "pending" && (
+                      <>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="text-green-600 border-green-600 hover:bg-green-50"
+                          onClick={() =>
+                            updateReportStatus(report.id, "verified")
+                          }
+                        >
+                          <CheckCircle className="w-4 h-4 mr-1" />
+                          Verify
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="text-red-600 border-red-600 hover:bg-red-50"
+                          onClick={() =>
+                            updateReportStatus(report.id, "rejected")
+                          }
+                        >
+                          <XCircle className="w-4 h-4 mr-1" />
+                          Reject
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </Card>
+              )
+          )}
         </div>
 
         {/* Report Details Panel */}

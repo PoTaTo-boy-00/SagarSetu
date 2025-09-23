@@ -1,38 +1,58 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { TemporalAnalysis } from './TemporalAnalysis';
-import { SentimentDashboard } from './SentimentDashboard';
-import { ImpactAssessment } from './ImpactAssessment';
-import { DataExport } from './DataExport';
-import { TrendingUp, BarChart3, Map, Download } from 'lucide-react';
+import { useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { TrendingUp, BarChart3, Map, Download } from "lucide-react";
+import dynamic from "next/dynamic";
 
-type AnalyticsView = 'temporal' | 'sentiment' | 'impact' | 'export';
+type AnalyticsView = "temporal" | "sentiment" | "impact" | "export";
+
+const TemporalAnalysis = dynamic(
+  () => import("./TemporalAnalysis").then((mod) => mod.TemporalAnalysis),
+  { ssr: false }
+);
+const SentimentDashboard = dynamic(
+  () => import("./SentimentDashboard").then((mod) => mod.SentimentDashboard),
+  { ssr: false }
+);
+const ImpactAssessment = dynamic(
+  () => import("./ImpactAssessment").then((mod) => mod.ImpactAssessment),
+  { ssr: false }
+);
+const DataExport = dynamic(
+  () => import("./DataExport").then((mod) => mod.DataExport),
+  { ssr: false }
+);
 
 export function Analytics() {
-  const [activeView, setActiveView] = useState<AnalyticsView>('temporal');
-  const [timeRange, setTimeRange] = useState('7d');
-  const [region, setRegion] = useState('all');
+  const [activeView, setActiveView] = useState<AnalyticsView>("temporal");
+  const [timeRange, setTimeRange] = useState("7d");
+  const [region, setRegion] = useState("all");
 
   const views = [
-    { id: 'temporal', name: 'Temporal Analysis', icon: TrendingUp },
-    { id: 'sentiment', name: 'Sentiment Dashboard', icon: BarChart3 },
-    { id: 'impact', name: 'Impact Assessment', icon: Map },
-    { id: 'export', name: 'Data Export', icon: Download },
+    { id: "temporal", name: "Temporal Analysis", icon: TrendingUp },
+    { id: "sentiment", name: "Sentiment Dashboard", icon: BarChart3 },
+    { id: "impact", name: "Impact Assessment", icon: Map },
+    { id: "export", name: "Data Export", icon: Download },
   ];
 
   const renderActiveView = () => {
     switch (activeView) {
-      case 'temporal':
+      case "temporal":
         return <TemporalAnalysis timeRange={timeRange} region={region} />;
-      case 'sentiment':
+      case "sentiment":
         return <SentimentDashboard timeRange={timeRange} region={region} />;
-      case 'impact':
+      case "impact":
         return <ImpactAssessment timeRange={timeRange} region={region} />;
-      case 'export':
+      case "export":
         return <DataExport timeRange={timeRange} region={region} />;
       default:
         return <TemporalAnalysis timeRange={timeRange} region={region} />;
@@ -41,10 +61,15 @@ export function Analytics() {
 
   return (
     <div className="p-6 space-y-6">
+      {/* ... rest of your component remains the same */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">Analytics & Intelligence Suite</h2>
-          <p className="text-gray-600">Comprehensive analysis and reporting tools</p>
+          <h2 className="text-2xl font-bold text-gray-800">
+            Analytics & Intelligence Suite
+          </h2>
+          <p className="text-gray-600">
+            Comprehensive analysis and reporting tools
+          </p>
         </div>
         <div className="flex items-center space-x-4">
           <Select value={timeRange} onValueChange={setTimeRange}>
@@ -78,7 +103,7 @@ export function Analytics() {
           {views.map((view) => (
             <Button
               key={view.id}
-              variant={activeView === view.id ? 'default' : 'outline'}
+              variant={activeView === view.id ? "default" : "outline"}
               onClick={() => setActiveView(view.id as AnalyticsView)}
               className="flex items-center space-x-2"
             >
