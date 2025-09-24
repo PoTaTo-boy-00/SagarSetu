@@ -8,7 +8,7 @@ import { IconBrandYoutubeFilled } from "@tabler/icons-react";
 export default function Foundation() {
   const features = [
     {
-      title: "Trust-Weighted Community Reports",
+      title: "Trust-Weighted Community Reports with Automated Verification",
       description:
         "Not all reports are created equal. Our system weights reports based on user credibility, location accuracy, and historical reliability to ensure the highest quality data.",
       skeleton: <SkeletonOne />,

@@ -86,28 +86,11 @@ export function Features() {
           </p>
         </div>
 
-        <div className="mt-16">
-          <BentoGrid className="lg:grid-cols-3 xl:grid-cols-4">
-            {features.map((feature, i) => (
-              <BentoGridItem
-                key={i}
-                icon={feature.icon}
-                title={feature.title}
-                // header-{<Skeleton className="h-8 w-8 text-blue-600" />}
-                description={feature.description}
-                className={cn(
-                  i === 0 && "lg:col-span-2", // First item spans 2 columns
-                  // i === 3 && "lg:col-span-2" // Fourth item spans 2 columns
-                  i === 4 && "lg:col-span-2" // Seventh item spans 2 columns
-                )}
-              />
-            ))}
-          </BentoGrid>
-        </div>
+        <WobbleCardDemo />
+        {/* </div> */}
       </div>
     </section>
   );
 }
 
-import { cn } from "@/lib/utils";
-import { Skeleton } from "../ui/skeleton";
+import { WobbleCardDemo } from "./Features copy";
