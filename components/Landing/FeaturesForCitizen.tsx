@@ -1,5 +1,24 @@
 import { Sun, Waves, Mic, Languages, CheckCircle } from "lucide-react";
+import Image from "next/image";
+function PhoneFrame({ src, alt }: { src: string; alt?: string }) {
+  return (
+    <div className="relative mx-auto w-[250px] md:w-[280px] lg:w-[320px] rounded-[2.5rem] border-4 border-black bg-black p-2 shadow-2xl">
+      {/* Screen */}
+      <div className="overflow-hidden rounded-[2rem] bg-white">
+        <Image
+          src={src}
+          alt={alt || "App preview"}
+          width={300}
+          height={600}
+          className="h-auto w-full object-cover"
+        />
+      </div>
 
+      {/* Camera notch */}
+      <div className="absolute top-2 left-1/2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-black" />
+    </div>
+  );
+}
 export function FeaturesForCitizen() {
   return (
     <section className="w-full bg-slate-50 py-20 md:py-28">
@@ -29,17 +48,15 @@ export function FeaturesForCitizen() {
               companion on your phone *before* an emergency.
             </p>
           </div>
-          <div className="flex h-80 items-center justify-center rounded-lg bg-slate-200">
-            <p className="text-slate-500">[Visual of Daily Features UI]</p>
+
+          <div className="flex items-center justify-center">
+            <PhoneFrame src="https://res.cloudinary.com/dd3wlco6o/image/upload/v1758702874/WhatsApp_Image_2025-09-24_at_12.56.03_e925d79c_t5alco.jpg" />
           </div>
         </div>
 
         {/* Feature 2: Zero-Barrier Reporting */}
         <div className="mt-20 grid items-center gap-12 md:grid-cols-2">
-          <div className="flex h-80 items-center justify-center rounded-lg bg-slate-200 ">
-            <p className="text-slate-500">[Visual of Icon/Voice Reporting]</p>
-          </div>
-          <div>
+          <div className="order-1 md:order-2">
             <span className="mb-4 inline-block rounded-full bg-blue-100 px-4 py-1 font-semibold text-blue-700">
               Zero-Barrier Reporting
             </span>
@@ -74,6 +91,9 @@ export function FeaturesForCitizen() {
                 </span>
               </li>
             </ul>
+          </div>
+          <div className="flex items-center justify-center order-2 md:order-1">
+            <PhoneFrame src="https://res.cloudinary.com/dd3wlco6o/image/upload/v1758702874/WhatsApp_Image_2025-09-24_at_12.56.03_e925d79c_t5alco.jpg" />
           </div>
         </div>
       </div>

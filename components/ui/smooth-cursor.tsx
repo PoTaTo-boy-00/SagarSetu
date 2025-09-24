@@ -16,7 +16,7 @@ export interface SmoothCursorProps {
     mass: number;
     restDelta: number;
   };
-  containerRef: React.RefObject<HTMLDivElement>;
+  containerRef?: React.RefObject<HTMLDivElement>;
 }
 
 const DefaultCursorSVG: FC = () => {
