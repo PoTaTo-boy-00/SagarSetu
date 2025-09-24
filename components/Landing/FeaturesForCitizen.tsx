@@ -36,7 +36,7 @@ export function FeaturesForCitizen() {
 
         {/* Feature 2: Zero-Barrier Reporting */}
         <div className="mt-20 grid items-center gap-12 md:grid-cols-2">
-          <div className="flex h-80 items-center justify-center rounded-lg bg-slate-200 md:order-last">
+          <div className="flex h-80 items-center justify-center rounded-lg bg-slate-200 ">
             <p className="text-slate-500">[Visual of Icon/Voice Reporting]</p>
           </div>
           <div>
