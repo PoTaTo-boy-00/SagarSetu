@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
+import { SmoothCursor } from "../ui/smooth-cursor";
+import { useRef } from "react";
 // import { Button } from "./ui/button";
 
 export default function Hero() {
@@ -12,10 +14,14 @@ export default function Hero() {
     //
     window.location.href = "/dashboard";
   };
+  const heroRef = useRef<HTMLDivElement>(null);
 
   return (
     // <section className="w-full bg-slate-900 text-white">
-    <div className=" w-full mx-auto my-10 flex max-w-7xl flex-col items-center justify-center">
+    <div
+      // ref={heroRef}
+      className=" w-full  flex max-w-10xl flex-col items-center justify-center cursor-none"
+    >
       <Navbar />
       {/* <div className="absolute inset-y-0 left-0 h-full w-px bg-neutral-200/80 dark:bg-neutral-800/80"> */}
       {/* <div className="absolute top-0 h-40 w-px bg-gradient-to-b from-transparent via-blue-500 to-transparent" />
@@ -77,14 +83,14 @@ export default function Hero() {
         >
           <Button
             onClick={handleClick}
-            className="inline-flex items-center justify-center rounded-md bg-blue-600 px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-blue-700"
+            className=" inline-flex items-center justify-center rounded-md bg-blue-600 px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-blue-700 cursor-none"
           >
             Go to Dashboard
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
           <Link
             href="#features"
-            className="inline-flex items-center justify-center  transform rounded-lg border border-gray-300 bg-white px-6 py-2 font-medium text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 dark:border-gray-700 dark:bg-black dark:text-white dark:hover:bg-gray-900"
+            className="inline-flex items-center justify-center  transform rounded-lg border border-gray-300 bg-white px-6 py-2 font-medium text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 dark:border-gray-700 dark:bg-black dark:text-white dark:hover:bg-gray-900 cursor-none"
           >
             Learn More
           </Link>
@@ -104,17 +110,18 @@ export default function Hero() {
           }}
           className="relative z-10 mt-20 rounded-3xl border border-neutral-200 bg-neutral-100 p-4 shadow-md dark:border-neutral-800 dark:bg-neutral-900"
         >
-          <div className="w-full overflow-hidden rounded-xl border border-gray-300 dark:border-gray-700">
+          <div className="w-full overflow-hidden rounded-xl border border-gray-300 dark:border-gray-700 ">
             <img
               src="https://res.cloudinary.com/dd3wlco6o/image/upload/v1758691518/Screenshot_2025-09-24_105454_dqhtu5.png"
               alt="Maps and Data Visualization"
-              className="aspect-[16/9] h-auto w-full object-cover"
+              className="aspect-[16/9] h-auto w-full object-cover cursor-none"
               height={1000}
               width={1000}
             />
           </div>
         </motion.div>
       </div>
+      <SmoothCursor containerRef={heroRef} />
     </div>
     // </section>
   );
