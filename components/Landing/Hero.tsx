@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "../ui/button";
 import { SmoothCursor } from "../ui/smooth-cursor";
 import { useRef } from "react";
+import { VideoText } from "../ui/video-text";
 // import { Button } from "./ui/button";
 
 export default function Hero() {
@@ -48,7 +49,9 @@ export default function Hero() {
                 }}
                 className="mr-2 inline-block"
               >
+                {/* <VideoText src="https://cdn.magicui.design/ocean-small.webm"> */}
                 {word}
+                {/* </VideoText> */}
               </motion.span>
             ))}
         </h1>

@@ -22,6 +22,7 @@ import { SocialProof } from "@/components/Landing/SocialProof";
 export default function Home() {
   return (
     <main className="flex flex-col items-center bg-slate-50 text-slate-800">
+      {/* <SplashReveal /> */}
       <Hero />
       {/* <HeroSectionOne /> */}
       <SocialProof />
