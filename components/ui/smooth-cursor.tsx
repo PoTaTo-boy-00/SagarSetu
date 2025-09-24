@@ -16,7 +16,7 @@ export interface SmoothCursorProps {
     mass: number;
     restDelta: number;
   };
-  containerRef: React.RefObject<HTMLDivElement>; // ✅ NEW: limit scope to container
+  containerRef: React.RefObject<HTMLDivElement>;
 }
 
 const DefaultCursorSVG: FC = () => {
@@ -47,8 +47,7 @@ export function SmoothCursor({
   },
   containerRef,
 }: SmoothCursorProps) {
-  const [isMoving, setIsMoving] = useState(false);
-  const [visible, setVisible] = useState(false); // ✅ NEW state
+  const [isInside, setIsInside] = useState(false);
 
   const lastMousePos = useRef<Position>({ x: 0, y: 0 });
   const velocity = useRef<Position>({ x: 0, y: 0 });
@@ -63,11 +62,7 @@ export function SmoothCursor({
     damping: 60,
     stiffness: 300,
   });
-  const scale = useSpring(1, {
-    ...springConfig,
-    stiffness: 500,
-    damping: 35,
-  });
+  const scale = useSpring(1, { ...springConfig, stiffness: 500, damping: 35 });
 
   useEffect(() => {
     const container = containerRef?.current;
@@ -97,13 +92,13 @@ export function SmoothCursor({
         e.clientY <= rect.bottom;
 
       if (!inside) {
-        setVisible(false);
-        container.style.cursor = "auto"; // ✅ restore cursor outside
+        setIsInside(false);
+        container.style.cursor = "auto";
         return;
       }
 
-      setVisible(true);
-      container.style.cursor = "none"; // ✅ hide only inside Hero
+      setIsInside(true);
+      container.style.cursor = "none";
 
       const currentPos = { x: e.clientX, y: e.clientY };
       updateVelocity(currentPos);
@@ -128,11 +123,8 @@ export function SmoothCursor({
         previousAngle.current = currentAngle;
 
         scale.set(0.95);
-        setIsMoving(true);
-
         const timeout = setTimeout(() => {
           scale.set(1);
-          setIsMoving(false);
         }, 150);
 
         return () => clearTimeout(timeout);
@@ -156,8 +148,6 @@ export function SmoothCursor({
     };
   }, [cursorX, cursorY, rotation, scale, containerRef]);
 
-  if (!visible) return null; // ✅ only render inside container
-
   return (
     <motion.div
       style={{
@@ -172,8 +162,11 @@ export function SmoothCursor({
         pointerEvents: "none",
         willChange: "transform",
       }}
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{
+        opacity: isInside ? 1 : 0, // ✅ fade in/out smoothly
+        scale: isInside ? 1 : 0.8,
+      }}
       transition={{
         type: "spring",
         stiffness: 400,

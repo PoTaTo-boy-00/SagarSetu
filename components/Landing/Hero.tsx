@@ -19,8 +19,8 @@ export default function Hero() {
   return (
     // <section className="w-full bg-slate-900 text-white">
     <div
-      // ref={heroRef}
-      className=" w-full  flex max-w-10xl flex-col items-center justify-center cursor-none"
+      ref={heroRef}
+      className=" w-full  flex max-w-9xl flex-col items-center justify-center cursor-none"
     >
       <Navbar />
       {/* <div className="absolute inset-y-0 left-0 h-full w-px bg-neutral-200/80 dark:bg-neutral-800/80"> */}
