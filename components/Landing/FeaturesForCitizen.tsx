@@ -50,7 +50,7 @@ export function FeaturesForCitizen() {
           </div>
 
           <div className="flex items-center justify-center">
-            <PhoneFrame src="https://res.cloudinary.com/dd3wlco6o/image/upload/v1758702874/WhatsApp_Image_2025-09-24_at_12.56.03_e925d79c_t5alco.jpg" />
+            <PhoneFrame src="https://res.cloudinary.com/dd3wlco6o/image/upload/v1758866097/WhatsApp_Image_2025-09-26_at_00.21.58_d0fe0b3e_vrbai8.jpg" />
           </div>
         </div>
 
