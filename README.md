@@ -103,11 +103,11 @@ Make sure you have the following installed on your machine:
 3. **Set up environment variables**
    Create a .env file in the root directory and add your keys:
    ```sh
-  # Supabase
+   # Supabase
     NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
     NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
-  # Other API Keys
+   # Other API Keys
     WEATHER_API_KEY=your_weather_api_key
     OPENAI_API_KEY=your_openai_api_key
 
