@@ -68,8 +68,10 @@ export default function Hero() {
           }}
           className="relative z-10 mx-auto max-w-xl py-4 text-center text-lg font-normal text-neutral-600 dark:text-neutral-400"
         >
-          Our AI-powered platform transforms citizen reports into verified,
-          real-time hazard insights for faster, smarter response.
+          Our AI-powered platform transforms the chaos of citizen reports into verified, real-time hazard insights. 
+          We provide the clarity your team needs for a faster,smarter response.
+
+
         </motion.p>
         <motion.div
           initial={{
