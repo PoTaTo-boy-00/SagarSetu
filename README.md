@@ -1,102 +1,90 @@
-# SagarSetu
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+# 🌊 SagarSetu
 
 **SagarSetu is a human-centric coastal companion platform, designed for zero-barrier citizen reporting and AI-powered hazard intelligence.**
 
-The platform addresses a core problem with disaster-related applications: they are often not used until it is too late.  
-By functioning as a daily utility for coastal communities, SagarSetu ensures high user adoption and familiarity before a hazard occurs.
+Disaster apps often fail because they are used *only when it’s too late*.  
+SagarSetu changes that by being a **daily utility for coastal communities**, ensuring familiarity and trust long before hazards strike.
 
 ---
 
 ## 📖 About The Project
 
-SagarSetu is designed to be a reliable and accessible tool for both citizens and authorities.  
-It empowers coastal communities by providing daily-value features while creating a network of citizen sensors for hazard reporting.  
-The platform processes these reports using an AI-driven system to generate a trusted "ground truth layer" for decision-makers.  
-The entire system is built as an enterprise-grade solution engineered to integrate directly with India's national INCOIS pipeline.
+SagarSetu empowers coastal citizens and authorities by combining:  
+✅ Everyday coastal tools (tides, sea state, beach safety, community board)  
+✅ Citizen sensor networks for hazard reporting  
+✅ AI-driven hazard intelligence with explainability and trust  
+
+The platform is enterprise-grade and integrates directly with India’s **INCOIS pipeline**, ensuring impact at a national scale.  
 
 ---
 
 ## ✨ Key Features
 
-### Tier 1: Human-Centric Design & Adoption
-* **Daily Coastal Companion**:
-  * The platform is a daily utility for coastal communities.
-  * It integrates features of daily value, such as local tide timings, sea state for fishermen, and beach safety status.
-  * It includes a community notice board for non-emergency information.
-* **Zero-Barrier Citizen Reporting**:
-  * The reporting system is designed for speed and clarity under duress, removing language and literacy barriers.
-  * Citizens can report hazards through a simple icon-based interface.
-  * Reports can be submitted in regional languages or via voice notes.
-  * The application will offer full multilingual support for major Indian coastal languages.
+### 🌍 Tier 1: Human-Centric Design & Adoption
+- **Daily Coastal Companion**  
+  - Tide timings, sea state for fishermen, and beach safety status.  
+  - A community notice board for non-emergency updates.  
 
-### Tier 2: AI-Powered Intelligence & Trust
-* **Trust-Weighted Ground Truth**:
-  * The system does not treat all citizen reports equally.
-  * An AI assigns a trust score to every report to filter noise and prevent misinformation.
-  * The credibility score is based on the reporter's reputation, consistency with nearby reports, and cross-verification with other signals.
-* **Dynamic Hotspot Visualization**:
-  * The platform uses GeoAI to dynamically cluster citizen reports and social media chatter into intuitive hotspots.
-  * These hotspots evolve in real-time as new data becomes available.
-  * The hotspots are displayed as interactive heatmaps on the main dashboard.
-* **AI Chatbot for Natural Language Insights**:
-  * A powerful AI chatbot allows non-technical officials to query hazard data using plain language.
-  * It uses a Retrieval Augmented Generation (RAG) model to fetch data and a Knowledge Graph to provide structured answers.
-  * Users can ask questions like, "Where are the top 3 hazard hotspots this week?"
-* **Hazard Intelligence with Explainable AI (XAI)**:
-  * The AI provides proof for its answers, avoiding a "black box" approach.
-  * Every insight comes with a clear evidence trail, for example:  
-    *_"Hotspot detected because of 17 citizen reports, a 230% spike in Twitter mentions, and a matching satellite anomaly."_  
-  * Transparency is ensured using XAI techniques like SHAP.
-
-### Tier 3: Enterprise-Grade Technical Foundation
-* **"Always-On" Reporting with Offline-First Capability**:
-  * The citizen reporting app is designed to work perfectly without an internet connection.
-  * Reports, including voice notes and photos, are stored locally on the device.
-  * The app automatically syncs the data when connectivity is restored.
-* **Seamless Integration with the National INCOIS Pipeline**:
-  * The platform is built to plug directly into India's national early warning ecosystem managed by INCOIS.
-  * APIs are compliant with global geospatial data standards like OGC and GeoJSON.
-  * This allows INCOIS to pull verified hotspot data directly into their existing systems and dashboards.
+- **Zero-Barrier Reporting**  
+  - Icon-based reporting for clarity under stress.  
+  - Multilingual support with voice notes and regional languages.  
 
 ---
 
-## 🛠️ Built With
+### 🤖 Tier 2: AI-Powered Intelligence & Trust
+- **Trust-Weighted Reports**  
+  - AI assigns credibility scores based on reputation, consistency, and cross-verification.  
 
-This project is powered by a modern, robust technology stack:
+- **Dynamic Hotspot Visualization**  
+  - GeoAI clusters reports & social chatter into live heatmaps.  
 
-| Area                          | Technologies                                        |
-| ----------------------------- | --------------------------------------------------- |
-| **Frontend** | `Next.js`, `React`, `React Native`                  |
-| **Backend** | `Node.js`, `FastAPI`                                |
-| **Database** | `Supabase (PostgreSQL)`, `SQLite`                   |
-| **Maps & Geospatial** | `Leaflet`                                           |
-| **Data Analysis** | `NumPy`, `Pandas`                                   |
-| **Machine Learning & AI** | `Scikit-learn`, `NLTK`, `PyTorch`, `Hugging Face`, `TensorFlow` |
-| **Automation & LLM** | `OpenAI GPT-4o`                                     |
-| **External APIs** | `Weather API`, `INCOIS API`, `Copernicus`, `World Tides API` |
+- **Natural Language Hazard Insights**  
+  - RAG + Knowledge Graph chatbot:  
+    > “Where are the top 3 hazard hotspots this week?”  
+
+- **Explainable AI (XAI)**  
+  - Every AI insight includes proof (citizen reports, satellite anomalies, social spikes).  
+
+---
+
+### 🏗️ Tier 3: Enterprise-Grade Foundation
+- **Offline-First Reporting**  
+  - Works without internet. Stores voice, photo & text reports until connectivity is restored.  
+
+- **Seamless INCOIS Integration**  
+  - APIs follow global standards (OGC, GeoJSON).  
+  - Hotspot data plugs directly into INCOIS early-warning systems.  
+
+---
+
+## 🛠️ Tech Stack
+
+| Area | Technologies |
+|------|--------------|
+| **Frontend** | Next.js · React · React Native |
+| **Backend** | Node.js · FastAPI |
+| **Database** | Supabase (Postgres) · SQLite |
+| **Geospatial** | Leaflet |
+| **Data & AI** | NumPy · Pandas · Scikit-learn · NLTK · PyTorch · Hugging Face · TensorFlow |
+| **LLM & Automation** | OpenAI GPT-4o |
+| **External APIs** | Weather API · INCOIS API · Copernicus · World Tides API |
 
 ---
 
 ## 🚀 Getting Started
 
-To get a local copy up and running, follow these simple steps.
-
 ### Prerequisites
-
-Make sure you have the following installed on your machine:
-* Node.js (v18 or later)
-* npm or yarn
-* Git
+- Node.js (v18+)  
+- npm or yarn  
+- Git  
 
 ### Installation
 
-1. **Clone the repository**
+1. **Clone the repo**
    ```sh
    git clone https://github.com/your-username/SagarSetu.git
-   Navigate to the project directory
-    cd SagarSetu
+   cd SagarSetu
+
 2. **Install dependencies**
     ```sh
     npm install
@@ -119,3 +107,24 @@ Start the development server:
 ```
 The app will be available at:
 👉 http://localhost:3000
+
+### 🤝 Contributing
+
+**Contributions make the community thrive!**
+**If you’d like to improve SagarSetu:**
+
+- Fork the repo
+
+- Create your feature branch (git checkout -b feature/YourFeature)
+
+- Commit changes (git commit -m 'Add feature')
+
+- Push to branch (git push origin feature/YourFeature)
+
+- Open a Pull Request
+
+### 📜 License
+
+Distributed under the MIT License.
+
+### 🔥 With SagarSetu, coastal safety becomes part of everyday life — not just a last-minute response.
